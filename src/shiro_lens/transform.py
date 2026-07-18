@@ -32,7 +32,8 @@ def parse_wkt_point(value: str | None) -> tuple[float | None, float | None]:
 
     T-WKT-01..04。分解不能な場合は (None, None) を返し例外は投げない(F-03)。
     """
-    if not value:
+    # 文字列以外(pandas 欠損の NaN 等)は欠損として扱う
+    if not isinstance(value, str) or not value:
         return (None, None)
     m = WKT_POINT_RE.search(value)
     if not m:

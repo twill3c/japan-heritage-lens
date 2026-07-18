@@ -1,6 +1,7 @@
-# 国宝(Q1362223)・重要文化財(Q13402772)— 座標必須で建造物系に自然に絞る
+# 国宝(Q1139795)・重要文化財(Q1188622)— 座標必須で建造物系に自然に絞る
+# 検証済み件数(2026-07-18): 国宝 817 / 重文 1,352(いずれも座標あり)
 SELECT ?item ?itemLabel ?designation ?designationLabel ?coord ?inception ?inceptionPrecision ?prefLabel WHERE {
-  VALUES ?designation { wd:Q1362223 wd:Q13402772 }
+  VALUES ?designation { wd:Q1139795 wd:Q1188622 }
   ?item wdt:P1435 ?designation ;
         wdt:P17 wd:Q17 ;
         wdt:P625 ?coord .

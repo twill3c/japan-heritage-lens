@@ -43,6 +43,15 @@ class TestParseWktPoint:
             transform.parse_wkt_point("Point(abc def)")
         assert any("Point(abc def)" in r.message for r in caplog.records)
 
+    def test_t_wkt_05_nan_input(self, caplog):
+        """T-WKT-05: pandas 由来の NaN(float)は欠損として (None, None)、警告なし。
+
+        座標が OPTIONAL のため実データでは coord 列に NaN が混入する。
+        """
+        with caplog.at_level(logging.WARNING, logger="shiro_lens.transform"):
+            assert transform.parse_wkt_point(float("nan")) == (None, None)
+        assert not caplog.records
+
     def test_f_03_missing_value_no_warning(self, caplog):
         """F-03 補足: 値なし(None/空)は欠損として扱い警告は出さない。"""
         with caplog.at_level(logging.WARNING, logger="shiro_lens.transform"):

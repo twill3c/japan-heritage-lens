@@ -1,7 +1,9 @@
-# 日本の城(Q1244922)— 座標・建造年(精度付き)・都道府県・指定区分・画像
+# 日本の城(Q92026)・日本の城跡(Q66361052)— 座標・建造年(精度付き)・都道府県・指定区分・画像
 # 投入前に https://query.wikidata.org/ で件数を確認すること(AGENTS.md エスカレーション基準)
+# 検証済み件数(2026-07-18): 城 2,029 / 城跡 121
 SELECT ?item ?itemLabel ?coord ?inception ?inceptionPrecision ?prefLabel ?designationLabel ?image WHERE {
-  ?item wdt:P31 wd:Q1244922 ;
+  VALUES ?castleClass { wd:Q92026 wd:Q66361052 }
+  ?item wdt:P31 ?castleClass ;
         wdt:P17 wd:Q17 .
   OPTIONAL { ?item wdt:P625 ?coord . }
   OPTIONAL {
