@@ -44,8 +44,8 @@ Power BI(PBIP 形式)のスタースキーマに供給するデータパイプ�
 
 ### スタースキーマ(Gold 層)
 
-- `fact_cultural_property.csv` — QID, 名称, 緯度, 経度, 建造年, pref_key, designation_key, era_key, image_url
-- `dim_prefecture.csv` — pref_key, 都道府県名, 地方区分
+- `fact_cultural_property.csv` — qid, name, latitude, longitude, inception_year, pref_name, designation_key, era_key, image_url
+- `dim_prefecture.csv` — pref_name, region(都道府県は `pref_name` を自然キーとして結合する。サロゲートキーは持たない)
 - `dim_designation.csv` — designation_key, 指定区分名, 表示順
 - `dim_era.csv` — era_key, 時代名, 開始年, 終了年, 表示順(`data/reference/era_master.csv` から生成)
 
