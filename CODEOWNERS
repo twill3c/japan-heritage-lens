@@ -1,0 +1,6 @@
+# ガバナンス: 仕様・契約系ファイルの変更はオーナーレビュー必須
+AGENTS.md        @twill3c
+SPEC.md          @twill3c
+TEST_SPEC.md     @twill3c
+src/shiro_lens/schemas.py  @twill3c
+data/reference/  @twill3c

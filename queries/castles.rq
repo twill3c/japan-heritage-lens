@@ -1,0 +1,19 @@
+# 日本の城(Q1244922)— 座標・建造年(精度付き)・都道府県・指定区分・画像
+# 投入前に https://query.wikidata.org/ で件数を確認すること(AGENTS.md エスカレーション基準)
+SELECT ?item ?itemLabel ?coord ?inception ?inceptionPrecision ?prefLabel ?designationLabel ?image WHERE {
+  ?item wdt:P31 wd:Q1244922 ;
+        wdt:P17 wd:Q17 .
+  OPTIONAL { ?item wdt:P625 ?coord . }
+  OPTIONAL {
+    ?item p:P571/psv:P571 ?inceptionNode .
+    ?inceptionNode wikibase:timeValue ?inception ;
+                   wikibase:timePrecision ?inceptionPrecision .
+  }
+  OPTIONAL {
+    ?item wdt:P131* ?pref .
+    ?pref wdt:P31 wd:Q50337 .
+  }
+  OPTIONAL { ?item wdt:P1435 ?designation . }
+  OPTIONAL { ?item wdt:P18 ?image . }
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "ja,en". }
+}

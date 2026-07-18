@@ -1,0 +1,42 @@
+{
+  "head": { "vars": ["item", "itemLabel", "coord", "inception", "inceptionPrecision", "prefLabel", "designationLabel", "image"] },
+  "results": {
+    "bindings": [
+      {
+        "item": { "type": "uri", "value": "http://www.wikidata.org/entity/Q188754" },
+        "itemLabel": { "type": "literal", "value": "姫路城" },
+        "coord": { "type": "literal", "value": "Point(134.694 34.839)" },
+        "inception": { "type": "literal", "value": "+1601-01-01T00:00:00Z" },
+        "inceptionPrecision": { "type": "literal", "value": "9" },
+        "prefLabel": { "type": "literal", "value": "兵庫県" },
+        "designationLabel": { "type": "literal", "value": "重要文化財" }
+      },
+      {
+        "item": { "type": "uri", "value": "http://www.wikidata.org/entity/Q188754" },
+        "itemLabel": { "type": "literal", "value": "姫路城" },
+        "coord": { "type": "literal", "value": "Point(134.694 34.839)" },
+        "inception": { "type": "literal", "value": "+1601-01-01T00:00:00Z" },
+        "inceptionPrecision": { "type": "literal", "value": "9" },
+        "prefLabel": { "type": "literal", "value": "兵庫県" },
+        "designationLabel": { "type": "literal", "value": "国宝" }
+      },
+      {
+        "item": { "type": "uri", "value": "http://www.wikidata.org/entity/Q243354" },
+        "itemLabel": { "type": "literal", "value": "松本城" },
+        "coord": { "type": "literal", "value": "Point(137.968 36.238)" },
+        "inception": { "type": "literal", "value": "+1594-01-01T00:00:00Z" },
+        "inceptionPrecision": { "type": "literal", "value": "9" },
+        "prefLabel": { "type": "literal", "value": "長野県" },
+        "designationLabel": { "type": "literal", "value": "国宝" }
+      },
+      {
+        "item": { "type": "uri", "value": "http://www.wikidata.org/entity/Q1076253" },
+        "itemLabel": { "type": "literal", "value": "小田原城" },
+        "coord": { "type": "literal", "value": "Point(139.153 35.251)" },
+        "inception": { "type": "literal", "value": "+1401-01-01T00:00:00Z" },
+        "inceptionPrecision": { "type": "literal", "value": "7" },
+        "prefLabel": { "type": "literal", "value": "神奈川県" }
+      }
+    ]
+  }
+}

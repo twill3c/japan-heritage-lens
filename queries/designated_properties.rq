@@ -1,0 +1,17 @@
+# 国宝(Q1362223)・重要文化財(Q13402772)— 座標必須で建造物系に自然に絞る
+SELECT ?item ?itemLabel ?designation ?designationLabel ?coord ?inception ?inceptionPrecision ?prefLabel WHERE {
+  VALUES ?designation { wd:Q1362223 wd:Q13402772 }
+  ?item wdt:P1435 ?designation ;
+        wdt:P17 wd:Q17 ;
+        wdt:P625 ?coord .
+  OPTIONAL {
+    ?item p:P571/psv:P571 ?inceptionNode .
+    ?inceptionNode wikibase:timeValue ?inception ;
+                   wikibase:timePrecision ?inceptionPrecision .
+  }
+  OPTIONAL {
+    ?item wdt:P131* ?pref .
+    ?pref wdt:P31 wd:Q50337 .
+  }
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "ja,en". }
+}
