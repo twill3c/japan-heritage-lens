@@ -5,10 +5,16 @@ TEST_SPEC.md の T-SCH に対応。Gold 出力前の検証は pipeline.py が必
 
 from __future__ import annotations
 
-import pandera as pa
-from pandera import Check, Column
+from pathlib import Path
 
-VALID_ERA_KEYS = list(range(0, 9))  # era_master.csv と同期(T-SCH-03)
+import pandas as pd
+import pandera.pandas as pa
+from pandera.pandas import Check, Column
+
+_ERA_MASTER = Path(__file__).resolve().parents[2] / "data" / "reference" / "era_master.csv"
+
+# era_master.csv から導出(ハードコード複製の禁止: AGENTS.md 不変条件 3)(T-SCH-03)
+VALID_ERA_KEYS = pd.read_csv(_ERA_MASTER)["era_key"].astype(int).tolist()
 VALID_DESIGNATION_KEYS = [1, 2, 9]
 
 fact_cultural_property_schema = pa.DataFrameSchema(

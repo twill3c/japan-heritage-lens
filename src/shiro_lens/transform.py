@@ -6,10 +6,13 @@
 
 from __future__ import annotations
 
+import logging
 import re
 from pathlib import Path
 
 import pandas as pd
+
+logger = logging.getLogger(__name__)
 
 WKT_POINT_RE = re.compile(r"point\(\s*(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)\s*\)", re.IGNORECASE)
 
@@ -33,6 +36,7 @@ def parse_wkt_point(value: str | None) -> tuple[float | None, float | None]:
         return (None, None)
     m = WKT_POINT_RE.search(value)
     if not m:
+        logger.warning("WKT を分解できません(両座標を null にします): %s", value)
         return (None, None)
     return (float(m.group(1)), float(m.group(2)))
 

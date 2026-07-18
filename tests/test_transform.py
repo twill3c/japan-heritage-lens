@@ -3,6 +3,7 @@
 ループ L1〜L3 の Red ステージ成果物。ネットワーク非依存。
 """
 
+import logging
 from pathlib import Path
 
 import pandas as pd
@@ -35,6 +36,19 @@ class TestParseWktPoint:
     def test_t_wkt_04_malformed(self):
         """T-WKT-04: 不正形式は (None, None)、例外を投げない(F-03)。"""
         assert transform.parse_wkt_point("Point(abc def)") == (None, None)
+
+    def test_f_03_malformed_logs_warning(self, caplog):
+        """F-03: 分解不能な値は警告ログを出す。"""
+        with caplog.at_level(logging.WARNING, logger="shiro_lens.transform"):
+            transform.parse_wkt_point("Point(abc def)")
+        assert any("Point(abc def)" in r.message for r in caplog.records)
+
+    def test_f_03_missing_value_no_warning(self, caplog):
+        """F-03 補足: 値なし(None/空)は欠損として扱い警告は出さない。"""
+        with caplog.at_level(logging.WARNING, logger="shiro_lens.transform"):
+            transform.parse_wkt_point(None)
+            transform.parse_wkt_point("")
+        assert not caplog.records
 
 
 class TestAssignEra:

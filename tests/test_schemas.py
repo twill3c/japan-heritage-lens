@@ -1,10 +1,9 @@
 """TEST_SPEC.md: T-SCH(pandera 契約)と T-E2E(フィクスチャ E2E)。"""
 
-import json
 from pathlib import Path
 
 import pandas as pd
-import pandera as pa
+import pandera.pandas as pa
 import pytest
 
 from shiro_lens import pipeline, transform
