@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "shiro-lens"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "2662f073-f62f-482e-bb7a-876776b08035"
+  }
+}

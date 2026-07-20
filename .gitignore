@@ -7,3 +7,5 @@ data/gold/
 !data/bronze/.gitkeep
 .pytest_cache/
 .ruff_cache/
+pbip/**/.pbi/localSettings.json
+pbip/**/.pbi/cache.abf

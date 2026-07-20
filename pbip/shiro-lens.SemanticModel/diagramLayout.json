@@ -1,0 +1,74 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 90.135894094563582,
+            "y": 448.20414327479551
+          },
+          "nodeIndex": "dim_designation",
+          "nodeLineageTag": "f62b44c7-005f-4568-96a2-720c0be7983a",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 11.258985221437143
+          },
+          "nodeIndex": "dim_era",
+          "nodeLineageTag": "df4da49b-a98f-47eb-a315-f2e3f11d7819",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 673.13589409456358,
+            "y": 185.60207163739773
+          },
+          "nodeIndex": "dim_prefecture",
+          "nodeLineageTag": "9c8cb321-22d2-4f3c-9855-01f0d06bb1a9",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 334.13007315461971,
+            "y": 0
+          },
+          "nodeIndex": "fact_cultural_property",
+          "nodeLineageTag": "5d648580-8055-488c-96f2-5e8991a7ebf3",
+          "size": {
+            "height": 336,
+            "width": 234
+          },
+          "zIndex": 3
+        }
+      ],
+      "name": "すべてのテーブル",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "すべてのテーブル",
+  "defaultDiagram": "すべてのテーブル"
+}

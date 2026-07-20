@@ -1,0 +1,33 @@
+table dim_prefecture
+	lineageTag: 8b4e7657-a375-4720-bfe9-d4baf48b245b
+
+	column pref_name
+		dataType: string
+		lineageTag: ff0d820e-e0f3-482d-b6c6-c5383afa633e
+		summarizeBy: none
+		sourceColumn: pref_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		lineageTag: 5a17466b-7a13-4519-8385-7581640580a3
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_prefecture = m
+		mode: import
+		source =
+				let
+				  ソース = Csv.Document(File.Contents("C:\_ClaudeCode\shiro-lens\data\gold\dim_prefecture.csv"), [Delimiter = ",", Columns = 2, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    昇格されたヘッダー数 = Table.PromoteHeaders(ソース, [PromoteAllScalars = true]),
+				    変更された型 = Table.TransformColumnTypes(昇格されたヘッダー数,{{"pref_name", type text}, {"region", type text}})
+				in
+				  変更された型
+
+	annotation PBI_NavigationStepName = ナビゲーション
+
+	annotation PBI_ResultType = Table
+

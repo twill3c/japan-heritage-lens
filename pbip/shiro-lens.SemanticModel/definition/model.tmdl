@@ -1,0 +1,21 @@
+model Model
+	culture: ja-JP
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: ja-JP
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+annotation PBI_QueryOrder = ["dim_designation","dim_era","fact_cultural_property","dim_prefecture"]
+
+ref table dim_designation
+ref table dim_era
+ref table fact_cultural_property
+ref table dim_prefecture
+
+ref cultureInfo ja-JP
+

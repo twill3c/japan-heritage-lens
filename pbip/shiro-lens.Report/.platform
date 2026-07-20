@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "shiro-lens"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "9be2548b-5a64-44d0-8301-dd5cf5a79903"
+  }
+}

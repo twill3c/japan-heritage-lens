@@ -1,0 +1,62 @@
+table dim_era
+	lineageTag: df4da49b-a98f-47eb-a315-f2e3f11d7819
+
+	column era_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 293ab54f-5d00-47c3-8b47-c3247e98b9f3
+		summarizeBy: none
+		sourceColumn: era_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column era_name
+		dataType: string
+		lineageTag: a1225a9b-dbd8-4b79-8f12-7009f46828e4
+		sortByColumn: sort_order
+		summarizeBy: none
+		sourceColumn: era_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column start_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 2581530d-bdd9-44b6-aa9a-2b1157019167
+		summarizeBy: none
+		sourceColumn: start_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column end_year
+		dataType: int64
+		formatString: 0
+		lineageTag: a746d090-d9fd-4276-98f1-92e1e91e09c1
+		summarizeBy: none
+		sourceColumn: end_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column sort_order
+		dataType: int64
+		formatString: 0
+		lineageTag: 319c1c7e-9df7-4b1e-ad03-cc809a371c7e
+		summarizeBy: none
+		sourceColumn: sort_order
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_era = m
+		mode: import
+		source =
+				let
+				  ソース = Csv.Document(File.Contents("C:\_ClaudeCode\shiro-lens\data\gold\dim_era.csv"), [Delimiter = ",", Columns = 5, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				  昇格されたヘッダー数 = Table.PromoteHeaders(ソース, [PromoteAllScalars = true]),
+				  変更された列タイプ = Table.TransformColumnTypes(昇格されたヘッダー数, {{"era_key", Int64.Type}, {"era_name", type text}, {"start_year", Int64.Type}, {"end_year", Int64.Type}, {"sort_order", Int64.Type}}, "ja")
+				in
+				  変更された列タイプ
+
+	annotation PBI_NavigationStepName = ナビゲーション
+
+	annotation PBI_ResultType = Table
+

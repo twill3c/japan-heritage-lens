@@ -1,0 +1,111 @@
+table fact_cultural_property
+	lineageTag: 5d648580-8055-488c-96f2-5e8991a7ebf3
+
+	measure 件数 = COUNTROWS(fact_cultural_property)
+		formatString: #,0
+		lineageTag: 3f8a1c20-91d4-4b0e-a6c2-7d5e30a11001
+
+	measure 国宝件数 = CALCULATE([件数], dim_designation[designation_name] = "国宝")
+		formatString: #,0
+		lineageTag: 3f8a1c20-91d4-4b0e-a6c2-7d5e30a11002
+
+	measure 国宝比率 = DIVIDE([国宝件数], [件数])
+		formatString: 0.0%
+		lineageTag: 3f8a1c20-91d4-4b0e-a6c2-7d5e30a11003
+
+	column qid
+		dataType: string
+		lineageTag: b9469fde-de97-420d-8c53-7cf2f3eac6c3
+		summarizeBy: none
+		sourceColumn: qid
+
+		annotation SummarizationSetBy = Automatic
+
+	column name
+		dataType: string
+		lineageTag: e67289cc-946f-49a8-a1af-9b09c5ebb756
+		summarizeBy: none
+		sourceColumn: name
+
+		annotation SummarizationSetBy = Automatic
+
+	column latitude
+		dataType: double
+		lineageTag: 288c8144-9a89-4a97-a067-fc3e0cd2c487
+		dataCategory: Latitude
+		summarizeBy: none
+		sourceColumn: latitude
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column longitude
+		dataType: double
+		lineageTag: 9e19f0b0-63a7-4962-ab0d-1ec841899d6f
+		dataCategory: Longitude
+		summarizeBy: none
+		sourceColumn: longitude
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column inception_year
+		dataType: int64
+		formatString: 0
+		lineageTag: c51be9d0-8de0-4347-8234-d958c48907de
+		summarizeBy: sum
+		sourceColumn: inception_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column pref_name
+		dataType: string
+		lineageTag: 4f96233e-c82b-482b-9634-f584f6c74238
+		summarizeBy: none
+		sourceColumn: pref_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column era_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 9f9211d3-25ed-4bd4-86d9-81f70c9037a8
+		summarizeBy: none
+		sourceColumn: era_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column image_url
+		dataType: string
+		lineageTag: e2b05890-79d0-4a95-ab65-d637e7ac1a5c
+		dataCategory: ImageUrl
+		summarizeBy: none
+		sourceColumn: image_url
+
+		annotation SummarizationSetBy = Automatic
+
+	column designation_key
+		dataType: int64
+		formatString: 0
+		lineageTag: caabf302-2363-40ac-b06a-4cccefd6f0a9
+		summarizeBy: none
+		sourceColumn: designation_key
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_cultural_property = m
+		mode: import
+		source =
+				let
+				  ソース = Csv.Document(File.Contents("C:\_ClaudeCode\shiro-lens\data\gold\fact_cultural_property.csv"), [Delimiter = ",", Columns = 9, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				  昇格されたヘッダー数 = Table.PromoteHeaders(ソース, [PromoteAllScalars = true]),
+				  変更された列タイプ = Table.TransformColumnTypes(昇格されたヘッダー数, {{"qid", type text}, {"name", type text}, {"latitude", type number}, {"longitude", type number}, {"inception_year", Int64.Type}, {"pref_name", type text}, {"era_key", Int64.Type}, {"image_url", type text}, {"designation_key", Int64.Type}}, "ja")
+				in
+				  変更された列タイプ
+
+	annotation PBI_NavigationStepName = ナビゲーション
+
+	annotation PBI_ResultType = Table
+

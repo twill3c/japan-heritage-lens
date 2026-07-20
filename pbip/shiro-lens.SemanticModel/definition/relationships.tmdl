@@ -1,0 +1,12 @@
+relationship AutoDetected_b6e42ec7-85f5-4b31-99e9-6066b04c6a14
+	fromColumn: fact_cultural_property.designation_key
+	toColumn: dim_designation.designation_key
+
+relationship AutoDetected_7ffdc4d7-22d9-45c9-b042-31e6f0b87c36
+	fromColumn: fact_cultural_property.era_key
+	toColumn: dim_era.era_key
+
+relationship c1c820c9-de7f-8cfa-7a7f-536cf8476879
+	fromColumn: fact_cultural_property.pref_name
+	toColumn: dim_prefecture.pref_name
+
