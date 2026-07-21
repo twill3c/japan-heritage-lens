@@ -1,0 +1,40 @@
+table dim_product
+	lineageTag: 00000000-0000-0000-0000-00000000f002
+
+	column product_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 00000000-0000-0000-0000-00000000c101
+		summarizeBy: none
+		sourceColumn: product_key
+
+	column product_name
+		dataType: string
+		lineageTag: 00000000-0000-0000-0000-00000000c102
+		summarizeBy: none
+		sourceColumn: product_name
+		sortByColumn: sort_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column sort_order
+		dataType: int64
+		formatString: 0
+		lineageTag: 00000000-0000-0000-0000-00000000c103
+		summarizeBy: none
+		sourceColumn: sort_order
+
+	hierarchy 'Product Hierarchy'
+		lineageTag: 00000000-0000-0000-0000-00000000h001
+
+		level Product
+			lineageTag: 00000000-0000-0000-0000-00000000l001
+			column: product_name
+
+	partition dim_product = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("C:\data\dim_product.csv"))
+				in
+				  Source

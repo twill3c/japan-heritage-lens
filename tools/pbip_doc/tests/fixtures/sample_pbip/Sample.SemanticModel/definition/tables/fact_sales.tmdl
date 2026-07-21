@@ -1,0 +1,64 @@
+table fact_sales
+	lineageTag: 00000000-0000-0000-0000-00000000f001
+
+	measure 売上件数 = COUNTROWS(fact_sales)
+		formatString: #,0
+		lineageTag: 00000000-0000-0000-0000-00000000m001
+
+	measure '売上比率' =
+			VAR total = COUNTROWS(ALL(fact_sales))
+			RETURN DIVIDE([売上件数], total)
+		formatString: 0.0%
+		lineageTag: 00000000-0000-0000-0000-00000000m002
+
+	column sale_id
+		dataType: string
+		lineageTag: 00000000-0000-0000-0000-00000000c001
+		summarizeBy: none
+		sourceColumn: sale_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 00000000-0000-0000-0000-00000000c002
+		summarizeBy: none
+		sourceColumn: product_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column amount
+		dataType: double
+		lineageTag: 00000000-0000-0000-0000-00000000c003
+		summarizeBy: sum
+		sourceColumn: amount
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column image_url
+		dataType: string
+		lineageTag: 00000000-0000-0000-0000-00000000c004
+		dataCategory: ImageUrl
+		summarizeBy: none
+		sourceColumn: image_url
+
+	column secret
+		dataType: string
+		isHidden
+		lineageTag: 00000000-0000-0000-0000-00000000c005
+		summarizeBy: none
+		sourceColumn: secret
+
+	partition fact_sales = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("C:\data\fact_sales.csv"), [Delimiter = ",", Encoding = 65001]),
+				  Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true])
+				in
+				  Promoted
+
+	annotation PBI_NavigationStepName = ナビゲーション
+
+	annotation PBI_ResultType = Table
