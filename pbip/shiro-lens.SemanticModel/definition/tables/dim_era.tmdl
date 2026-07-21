@@ -13,9 +13,9 @@ table dim_era
 	column era_name
 		dataType: string
 		lineageTag: a1225a9b-dbd8-4b79-8f12-7009f46828e4
-		sortByColumn: sort_order
 		summarizeBy: none
 		sourceColumn: era_name
+		sortByColumn: sort_order
 
 		annotation SummarizationSetBy = Automatic
 

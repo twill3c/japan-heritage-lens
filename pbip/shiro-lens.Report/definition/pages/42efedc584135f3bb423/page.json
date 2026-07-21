@@ -4,5 +4,10 @@
   "displayName": "ページ 1",
   "displayOption": "FitToPage",
   "height": 720,
-  "width": 1280
+  "width": 1280,
+  "pageBinding": {
+    "name": "5cffe84a4775b5b2aa65",
+    "type": "Default",
+    "parameters": []
+  }
 }

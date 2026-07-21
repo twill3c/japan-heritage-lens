@@ -1,0 +1,320 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "0856b6c3599ea0f7c8c3",
+  "position": {
+    "x": 402.24466891133562,
+    "y": 143.658810325477,
+    "z": 3,
+    "height": 577.50841750841755,
+    "width": 877.75533108866443,
+    "tabOrder": 3
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_prefecture"
+                    }
+                  },
+                  "Property": "region"
+                }
+              },
+              "queryRef": "dim_prefecture.region",
+              "nativeQueryRef": "region"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_cultural_property"
+                    }
+                  },
+                  "Property": "pref_name"
+                }
+              },
+              "queryRef": "fact_cultural_property.pref_name",
+              "nativeQueryRef": "pref_name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_cultural_property"
+                    }
+                  },
+                  "Property": "name"
+                }
+              },
+              "queryRef": "fact_cultural_property.name",
+              "nativeQueryRef": "name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_era"
+                    }
+                  },
+                  "Property": "era_name"
+                }
+              },
+              "queryRef": "dim_era.era_name",
+              "nativeQueryRef": "era_name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_cultural_property"
+                    }
+                  },
+                  "Property": "inception_year"
+                }
+              },
+              "queryRef": "fact_cultural_property.inception_year",
+              "nativeQueryRef": "inception_year"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_designation"
+                    }
+                  },
+                  "Property": "designation_name"
+                }
+              },
+              "queryRef": "dim_designation.designation_name",
+              "nativeQueryRef": "designation_name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_cultural_property"
+                    }
+                  },
+                  "Property": "latitude"
+                }
+              },
+              "queryRef": "fact_cultural_property.latitude",
+              "nativeQueryRef": "latitude"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_cultural_property"
+                    }
+                  },
+                  "Property": "longitude"
+                }
+              },
+              "queryRef": "fact_cultural_property.longitude",
+              "nativeQueryRef": "longitude"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_cultural_property"
+                    }
+                  },
+                  "Property": "image_url"
+                }
+              },
+              "queryRef": "fact_cultural_property.image_url",
+              "nativeQueryRef": "image_url"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "dim_prefecture"
+                  }
+                },
+                "Property": "region"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "533.881127883623D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_cultural_property.image_url"
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {}
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "f06d171c024ed7b08e8b",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_cultural_property"
+              }
+            },
+            "Property": "latitude"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "bc83308cca11106f9680",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_cultural_property"
+              }
+            },
+            "Property": "longitude"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "15ed70c8aa842fd6f164",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_cultural_property"
+              }
+            },
+            "Property": "pref_name"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "9143dd0e2c8f9bd357cb",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_cultural_property"
+              }
+            },
+            "Property": "name"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "47f4c5ef34b2bcace1a2",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_prefecture"
+              }
+            },
+            "Property": "region"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "dd989120c4303f00609f",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_designation"
+              }
+            },
+            "Property": "designation_name"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "c0564747f27a68c56a8e",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_era"
+              }
+            },
+            "Property": "era_name"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "e9d1306fbfc8945920d3",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_cultural_property"
+              }
+            },
+            "Property": "image_url"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "04a19c21b0385c224b4d",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_cultural_property"
+              }
+            },
+            "Property": "inception_year"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

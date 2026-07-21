@@ -13,9 +13,9 @@ table dim_designation
 	column designation_name
 		dataType: string
 		lineageTag: a3289666-7c14-4174-b649-68a6a4d3756b
-		sortByColumn: sort_order
 		summarizeBy: none
 		sourceColumn: designation_name
+		sortByColumn: sort_order
 
 		annotation SummarizationSetBy = Automatic
 

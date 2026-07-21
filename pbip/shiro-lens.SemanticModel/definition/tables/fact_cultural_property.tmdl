@@ -5,7 +5,7 @@ table fact_cultural_property
 		formatString: #,0
 		lineageTag: 3f8a1c20-91d4-4b0e-a6c2-7d5e30a11001
 
-	measure 国宝件数 = CALCULATE([件数], dim_designation[designation_name] = "国宝")
+	measure 国宝件数 = CALCULATE([件数], KEEPFILTERS(dim_designation[designation_name] = "国宝"))
 		formatString: #,0
 		lineageTag: 3f8a1c20-91d4-4b0e-a6c2-7d5e30a11002
 
@@ -55,10 +55,10 @@ table fact_cultural_property
 		dataType: int64
 		formatString: 0
 		lineageTag: c51be9d0-8de0-4347-8234-d958c48907de
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: inception_year
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column pref_name
 		dataType: string

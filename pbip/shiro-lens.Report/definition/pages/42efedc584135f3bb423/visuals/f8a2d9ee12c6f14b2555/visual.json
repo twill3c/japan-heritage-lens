@@ -1,0 +1,130 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "f8a2d9ee12c6f14b2555",
+  "position": {
+    "x": 422.35690235690237,
+    "y": 1.43658810325477,
+    "z": 4,
+    "height": 142.22222222222223,
+    "width": 857.64309764309769,
+    "tabOrder": 4
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_cultural_property"
+                    }
+                  },
+                  "Property": "件数"
+                }
+              },
+              "queryRef": "fact_cultural_property.件数",
+              "nativeQueryRef": "件数"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_cultural_property"
+                    }
+                  },
+                  "Property": "国宝件数"
+                }
+              },
+              "queryRef": "fact_cultural_property.国宝件数",
+              "nativeQueryRef": "国宝件数"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_cultural_property"
+                    }
+                  },
+                  "Property": "国宝比率"
+                }
+              },
+              "queryRef": "fact_cultural_property.国宝比率",
+              "nativeQueryRef": "国宝比率"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "fact_cultural_property"
+                  }
+                },
+                "Property": "件数"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "7b31ba85c693b670b75b",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_cultural_property"
+              }
+            },
+            "Property": "件数"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "eb896713de23279e762e",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_cultural_property"
+              }
+            },
+            "Property": "国宝件数"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "3f97f7d39153dbe7a073",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_cultural_property"
+              }
+            },
+            "Property": "国宝比率"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}
