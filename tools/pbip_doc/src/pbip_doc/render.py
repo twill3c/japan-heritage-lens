@@ -157,11 +157,34 @@ def _relationship_section(model: SemanticModel) -> list[str]:
     return lines
 
 
+def _expression_section(model: SemanticModel) -> list[str]:
+    if not model.expressions:
+        return []
+    lines = ["### パラメーター / 共有式", ""]
+    lines.append("| 名前 | 種別 | 型 | 値 / 式 |")
+    lines.append("|---|---|---|---|")
+    for expr in model.expressions:
+        if expr.is_parameter:
+            kind = "パラメーター"
+            value = f"`{expr.value}`" if expr.value is not None else ""
+            value_type = expr.value_type or ""
+        else:
+            kind = "共有式"
+            first_line = expr.expression.strip().splitlines()[0] if expr.expression else ""
+            value = f"`{first_line} …`" if "\n" in expr.expression else f"`{first_line}`"
+            value_type = ""
+        lines.append(f"| {expr.name} | {kind} | {value_type} | {value} |")
+    lines.append("")
+    return lines
+
+
 def _semantic_model_section(model: SemanticModel) -> list[str]:
     lines = [f"## セマンティックモデル: {model.name}", ""]
     lines += ["### スタースキーマ図", ""]
     lines += _mermaid_er(model)
-    lines += ["", "### テーブル定義", ""]
+    lines += [""]
+    lines += _expression_section(model)
+    lines += ["### テーブル定義", ""]
     lines += _table_section(model)
     lines += ["### メジャー", ""]
     lines += _measure_section(model)

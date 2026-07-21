@@ -21,7 +21,7 @@ table dim_prefecture
 		mode: import
 		source =
 				let
-				  ソース = Csv.Document(File.Contents("C:\_ClaudeCode\shiro-lens\data\gold\dim_prefecture.csv"), [Delimiter = ",", Columns = 2, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				  ソース = Csv.Document(File.Contents(DataGoldPath & "\dim_prefecture.csv"), [Delimiter = ",", Columns = 2, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
 				    昇格されたヘッダー数 = Table.PromoteHeaders(ソース, [PromoteAllScalars = true]),
 				    変更された型 = Table.TransformColumnTypes(昇格されたヘッダー数,{{"pref_name", type text}, {"region", type text}})
 				in

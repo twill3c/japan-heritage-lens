@@ -57,10 +57,22 @@ class TmdlRelationship:
 
 
 @dataclass
+class TmdlExpression:
+    """expressions.tmdl の共有式。IsParameterQuery=true のものは M パラメーター。"""
+
+    name: str
+    expression: str = ""
+    is_parameter: bool = False
+    value: str | None = None
+    value_type: str | None = None
+
+
+@dataclass
 class SemanticModel:
     name: str
     tables: list[TmdlTable] = dc_field(default_factory=list)
     relationships: list[TmdlRelationship] = dc_field(default_factory=list)
+    expressions: list[TmdlExpression] = dc_field(default_factory=list)
 
 
 # --- レポート(PBIR)側 ---

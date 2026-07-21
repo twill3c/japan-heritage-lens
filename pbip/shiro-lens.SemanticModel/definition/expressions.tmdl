@@ -1,0 +1,4 @@
+expression DataGoldPath = "C:\_ClaudeCode\shiro-lens\data\gold" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 7c1f2a3e-9d40-4b8a-b1c5-2e6f8a94d011
+
+	annotation PBI_ResultType = Text

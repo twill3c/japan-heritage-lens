@@ -7,10 +7,20 @@
 
 from __future__ import annotations
 
-from .model import TmdlColumn, TmdlMeasure, TmdlPartition, TmdlRelationship, TmdlTable
+import re
+
+from .model import (
+    TmdlColumn,
+    TmdlExpression,
+    TmdlMeasure,
+    TmdlPartition,
+    TmdlRelationship,
+    TmdlTable,
+)
 
 OBJECT_KEYWORDS = {
     "table",
+    "expression",
     "column",
     "measure",
     "partition",
@@ -198,6 +208,39 @@ def parse_table(text: str) -> TmdlTable:
         if node.kind == "table":
             return _to_table(node)
     raise ValueError("table 定義が見つからない")
+
+
+def parse_expressions(text: str) -> list[TmdlExpression]:
+    """expressions.tmdl を TmdlExpression のリストに変換する。
+
+    `meta [IsParameterQuery=true, ...]` を持つものはパラメーターとして
+    既定値(先頭のリテラル)と Type を抽出する。
+    """
+    expressions = []
+    for node in parse_tmdl(text):
+        if node.kind != "expression":
+            continue
+        raw = node.expression
+        is_parameter = "IsParameterQuery=true" in raw
+        value = None
+        value_type = None
+        if is_parameter:
+            value_match = re.match(r'^"([^"]*)"', raw)
+            if value_match:
+                value = value_match.group(1)
+            type_match = re.search(r'Type="([^"]+)"', raw)
+            if type_match:
+                value_type = type_match.group(1)
+        expressions.append(
+            TmdlExpression(
+                name=node.name,
+                expression=raw,
+                is_parameter=is_parameter,
+                value=value,
+                value_type=value_type,
+            )
+        )
+    return expressions
 
 
 def parse_relationships(text: str) -> list[TmdlRelationship]:

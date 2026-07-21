@@ -50,7 +50,7 @@ table dim_era
 		mode: import
 		source =
 				let
-				  ソース = Csv.Document(File.Contents("C:\_ClaudeCode\shiro-lens\data\gold\dim_era.csv"), [Delimiter = ",", Columns = 5, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				  ソース = Csv.Document(File.Contents(DataGoldPath & "\dim_era.csv"), [Delimiter = ",", Columns = 5, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
 				  昇格されたヘッダー数 = Table.PromoteHeaders(ソース, [PromoteAllScalars = true]),
 				  変更された列タイプ = Table.TransformColumnTypes(昇格されたヘッダー数, {{"era_key", Int64.Type}, {"era_name", type text}, {"start_year", Int64.Type}, {"end_year", Int64.Type}, {"sort_order", Int64.Type}}, "ja")
 				in

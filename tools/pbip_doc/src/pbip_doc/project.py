@@ -6,7 +6,7 @@ from pathlib import Path
 
 from .model import PbipProject, SemanticModel
 from .report import parse_report
-from .tmdl import parse_relationships, parse_table
+from .tmdl import parse_expressions, parse_relationships, parse_table
 
 
 def parse_semantic_model(model_dir: Path) -> SemanticModel:
@@ -17,6 +17,9 @@ def parse_semantic_model(model_dir: Path) -> SemanticModel:
     if tables_dir.is_dir():
         for tmdl_path in sorted(tables_dir.glob("*.tmdl")):
             model.tables.append(parse_table(tmdl_path.read_text(encoding="utf-8-sig")))
+    expressions_path = definition / "expressions.tmdl"
+    if expressions_path.exists():
+        model.expressions = parse_expressions(expressions_path.read_text(encoding="utf-8-sig"))
     relationships_path = definition / "relationships.tmdl"
     if relationships_path.exists():
         model.relationships = parse_relationships(

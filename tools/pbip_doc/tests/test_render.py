@@ -39,6 +39,16 @@ class TestSemanticModelSection:
         assert "sort_order" in md
 
 
+class TestParameters:
+    def test_parameter_section(self, md):
+        assert "パラメーター" in md
+        assert "DataPath" in md
+        assert "C:\\data" in md
+
+    def test_partition_uses_parameter(self, md):
+        assert 'DataPath & "\\fact_sales.csv"' in md
+
+
 class TestReportSection:
     def test_page_and_visual_inventory(self, md):
         assert "サンプルページ" in md

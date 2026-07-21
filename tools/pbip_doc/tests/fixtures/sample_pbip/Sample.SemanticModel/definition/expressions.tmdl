@@ -1,0 +1,13 @@
+expression DataPath = "C:\data" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 00000000-0000-0000-0000-00000000e001
+
+	annotation PBI_ResultType = Text
+
+expression BuildInfo =
+		let
+		  info = "sample"
+		in
+		  info
+	lineageTag: 00000000-0000-0000-0000-00000000e002
+
+	annotation PBI_ResultType = Text

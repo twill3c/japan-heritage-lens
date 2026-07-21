@@ -59,6 +59,12 @@ erDiagram
     }
 ```
 
+### パラメーター / 共有式
+
+| 名前 | 種別 | 型 | 値 / 式 |
+|---|---|---|---|
+| DataGoldPath | パラメーター | Text | `C:\_ClaudeCode\shiro-lens\data\gold` |
+
 ### テーブル定義
 
 #### dim_designation
@@ -73,7 +79,7 @@ erDiagram
 
 ```
 let
-  ソース = Csv.Document(File.Contents("C:\_ClaudeCode\shiro-lens\data\gold\dim_designation.csv"), [Delimiter = ",", Columns = 3, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+  ソース = Csv.Document(File.Contents(DataGoldPath & "\dim_designation.csv"), [Delimiter = ",", Columns = 3, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
   昇格されたヘッダー数 = Table.PromoteHeaders(ソース, [PromoteAllScalars = true]),
   変更された列タイプ = Table.TransformColumnTypes(昇格されたヘッダー数, {{"designation_key", Int64.Type}, {"designation_name", type text}, {"sort_order", Int64.Type}}, "ja")
 in
@@ -94,7 +100,7 @@ in
 
 ```
 let
-  ソース = Csv.Document(File.Contents("C:\_ClaudeCode\shiro-lens\data\gold\dim_era.csv"), [Delimiter = ",", Columns = 5, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+  ソース = Csv.Document(File.Contents(DataGoldPath & "\dim_era.csv"), [Delimiter = ",", Columns = 5, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
   昇格されたヘッダー数 = Table.PromoteHeaders(ソース, [PromoteAllScalars = true]),
   変更された列タイプ = Table.TransformColumnTypes(昇格されたヘッダー数, {{"era_key", Int64.Type}, {"era_name", type text}, {"start_year", Int64.Type}, {"end_year", Int64.Type}, {"sort_order", Int64.Type}}, "ja")
 in
@@ -112,7 +118,7 @@ in
 
 ```
 let
-  ソース = Csv.Document(File.Contents("C:\_ClaudeCode\shiro-lens\data\gold\dim_prefecture.csv"), [Delimiter = ",", Columns = 2, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+  ソース = Csv.Document(File.Contents(DataGoldPath & "\dim_prefecture.csv"), [Delimiter = ",", Columns = 2, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
     昇格されたヘッダー数 = Table.PromoteHeaders(ソース, [PromoteAllScalars = true]),
     変更された型 = Table.TransformColumnTypes(昇格されたヘッダー数,{{"pref_name", type text}, {"region", type text}})
 in
@@ -137,7 +143,7 @@ in
 
 ```
 let
-  ソース = Csv.Document(File.Contents("C:\_ClaudeCode\shiro-lens\data\gold\fact_cultural_property.csv"), [Delimiter = ",", Columns = 9, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+  ソース = Csv.Document(File.Contents(DataGoldPath & "\fact_cultural_property.csv"), [Delimiter = ",", Columns = 9, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
   昇格されたヘッダー数 = Table.PromoteHeaders(ソース, [PromoteAllScalars = true]),
   変更された列タイプ = Table.TransformColumnTypes(昇格されたヘッダー数, {{"qid", type text}, {"name", type text}, {"latitude", type number}, {"longitude", type number}, {"inception_year", Int64.Type}, {"pref_name", type text}, {"era_key", Int64.Type}, {"image_url", type text}, {"designation_key", Int64.Type}}, "ja")
 in
@@ -289,7 +295,7 @@ DIVIDE([国宝件数], [件数])
 6. **[国宝件数] の KEEPFILTERS** — 指定区分スライサーの選択と交差させるため。たとえば「重要文化財」選択時に 817 へ上書きせず 0 を返す(選択を尊重する)挙動を意図している。
 7. **QuoteStyle.None → Csv(L7)** — 将来カンマを含む名称が Gold CSV に現れても列ずれしないための予防措置。
 8. **Import モード一択** — Gold 層 CSV は DirectQuery 非対応ソースのため(pbip/README.md)。データ更新は CSV 再生成後に Desktop で「最新の情報に更新」する運用。
-9. **既知の制約: M ソースが絶対パス参照** — パーティションの M 式は `C:\_ClaudeCode\shiro-lens\data\gold\` を絶対パスで参照している。別環境で開く場合はパラメーター化またはパス修正が必要(現時点では単一環境運用のため許容)。
+9. **M ソースのパスはパラメーター `DataGoldPath` 経由(L11)** — Power BI Desktop は相対パスを解決できないため、絶対パスをテキストパラメーターに集約した。クローン環境では Desktop の「データの変換 > パラメーターの編集」で `DataGoldPath` を自環境の `data/gold` 絶対パスに変更するだけでよい。既定値が作者環境のパスである点は仕様(パラメーター既定値は何かしらの実パスである必要がある)。
 
 ## 変更手順
 

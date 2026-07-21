@@ -99,7 +99,7 @@ table fact_cultural_property
 		mode: import
 		source =
 				let
-				  ソース = Csv.Document(File.Contents("C:\_ClaudeCode\shiro-lens\data\gold\fact_cultural_property.csv"), [Delimiter = ",", Columns = 9, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				  ソース = Csv.Document(File.Contents(DataGoldPath & "\fact_cultural_property.csv"), [Delimiter = ",", Columns = 9, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
 				  昇格されたヘッダー数 = Table.PromoteHeaders(ソース, [PromoteAllScalars = true]),
 				  変更された列タイプ = Table.TransformColumnTypes(昇格されたヘッダー数, {{"qid", type text}, {"name", type text}, {"latitude", type number}, {"longitude", type number}, {"inception_year", Int64.Type}, {"pref_name", type text}, {"era_key", Int64.Type}, {"image_url", type text}, {"designation_key", Int64.Type}}, "ja")
 				in

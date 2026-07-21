@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from pbip_doc.tmdl import parse_relationships, parse_table
+from pbip_doc.tmdl import parse_expressions, parse_relationships, parse_table
 
 FIXTURE = Path(__file__).parent / "fixtures" / "sample_pbip"
 TABLES = FIXTURE / "Sample.SemanticModel" / "definition" / "tables"
@@ -88,6 +88,31 @@ class TestPartition:
         assert p.mode == "import"
         assert p.source_type == "m"
         assert "Csv.Document" in p.expression
+
+
+@pytest.fixture(scope="module")
+def expressions():
+    text = (FIXTURE / "Sample.SemanticModel" / "definition" / "expressions.tmdl").read_text(
+        encoding="utf-8"
+    )
+    return parse_expressions(text)
+
+
+class TestExpressions:
+    def test_count(self, expressions):
+        assert len(expressions) == 2
+
+    def test_parameter(self, expressions):
+        param = {e.name: e for e in expressions}["DataPath"]
+        assert param.is_parameter is True
+        assert param.value == "C:\\data"
+        assert param.value_type == "Text"
+
+    def test_shared_expression_multiline(self, expressions):
+        expr = {e.name: e for e in expressions}["BuildInfo"]
+        assert expr.is_parameter is False
+        assert "let" in expr.expression
+        assert 'info = "sample"' in expr.expression
 
 
 class TestRelationships:

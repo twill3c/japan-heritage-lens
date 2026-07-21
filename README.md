@@ -26,6 +26,8 @@ python -m shiro_lens.pipeline fetch
 python -m shiro_lens.pipeline transform
 
 # Power BI: pbip/shiro-lens.pbip を Power BI Desktop で開く(data/gold/*.csv を Import)
+# 初回はパラメーター DataGoldPath(ホーム > データの変換 > パラメーターの編集)を
+# 自環境の data/gold の絶対パスに変更してから「最新の情報に更新」する
 ```
 
 ## Power BI 設計書の再生成

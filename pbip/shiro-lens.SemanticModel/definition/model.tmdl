@@ -17,5 +17,7 @@ ref table dim_era
 ref table fact_cultural_property
 ref table dim_prefecture
 
+ref expression DataGoldPath
+
 ref cultureInfo ja-JP
 
